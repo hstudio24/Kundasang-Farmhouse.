@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Highland Homestay Kundasang (HL Highland Kundasang) — Direct Booking Demo</title>
+  <!-- Load Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans for clean highland editorial feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            pine: {
+              950: '#0b1914',
+              900: '#122921',
+              800: '#1b3b30',
+              700: '#265243',
+              600: '#336b57',
+              100: '#e6f0ec',
+              50: '#f3f8f6',
+            },
+            timber: {
+              700: '#8a5328',
+              600: '#a86734',
+              500: '#c47d43',
+              100: '#faefe4',
+              50: '#fdf8f3',
+            },
+            mist: {
+              50: '#f7f9f8',
+              100: '#eef2f0',
+              200: '#dce4e0',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle atmospheric elevation and scrollbar refinements */
+    body {
+      background-color: #f7f9f8;
+      color: #13221c;
+    }
+    .hero-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(11, 25, 20, 0.58) 0%,
+        rgba(11, 25, 20, 0.42) 48%,
+        rgba(11, 25, 20, 0.82) 100%
+      );
+    }
+    .glass-pill {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    /* Custom subtle modal backdrop */
+    .modal-backdrop {
+      background-color: rgba(11, 25, 20, 0.72);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-timber-500 selection:text-white">
+
+  <!-- =====================================================================
+       1. STICKY TOP DEMO WARNING BANNER
+       ===================================================================== -->
+  <div id="top-demo-banner" role="region" aria-label="Demo Warning Banner"
+       class="sticky top-0 z-50 w-full bg-amber-950 text-amber-100 border-b border-amber-700/60 px-3 py-2 text-xs sm:text-sm font-medium shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-center">
+      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-amber-950">
+        DEMO
+      </span>
+      <span data-i18n="demoBannerText">
+        DEMO ONLY: Sample design preview crafted for Highland Homestay Kundasang by @_HSTUDIO24. No real payments are accepted here.
+      </span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       NAVIGATION HEADER
+       ===================================================================== -->
+  <header class="bg-white/95 backdrop-blur border-b border-mist-200 sticky top-[37px] sm:top-[41px] z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-pine-900 text-timber-500 flex items-center justify-center font-display font-extrabold text-sm shrink-0 shadow-sm">
+          HL
+        </div>
+        <div class="truncate">
+          <div class="font-display font-bold text-pine-950 text-sm sm:text-base leading-tight truncate">
+            Highland Homestay Kundasang
+          </div>
+          <div class="text-[11px] text-pine-700 font-medium truncate">
+            HL Highland Kundasang · Sabah
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-pine-800">
+        <a href="#rooms" class="hover:text-timber-600 transition" data-i18n="navRooms">Rooms &amp; Rates</a>
+        <a href="#gallery" class="hover:text-timber-600 transition" data-i18n="navGallery">Gallery</a>
+        <a href="#arrival" class="hover:text-timber-600 transition" data-i18n="navArrival">Arrival &amp; Rules</a>
+        <a href="#location" class="hover:text-timber-600 transition" data-i18n="navLocation">Location</a>
+      </nav>
+
+      <!-- Right Controls: 3-Language Switcher + Direct Book Button -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Language Switcher (EN / BM / 中文) -->
+        <div class="inline-flex rounded-xl bg-mist-100 p-1 border border-mist-200" role="group" aria-label="Language Switcher">
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-pine-900 text-white">
+            EN
+          </button>
+          <button type="button" data-lang="bm" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition text-pine-800 hover:bg-white">
+            BM
+          </button>
+          <button type="button" data-lang="zh" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition text-pine-800 hover:bg-white">
+            中文
+          </button>
+        </div>
+
+        <button type="button" onclick="openBookingModal()"
+                class="px-3.5 py-2 rounded-xl bg-timber-600 hover:bg-timber-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+          <span data-i18n="bookNowBtn">Book Direct</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO SECTION — HIGHLAND BALCONY RETREAT & MOUNT KINABALU VIEWS
+         ===================================================================== -->
+    <section class="relative min-h-[78vh] flex items-end overflow-hidden bg-pine-950">
+      <img
+        src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1800&q=80"
+        onerror="this.onerror=null; this.src='https://placehold.co/1600x900/122921/f3f8f6?text=Highland+Homestay+Kundasang+%7C+Mount+Kinabalu+View';"
+        alt="Highland balcony retreat overlooking misty mountain peaks in Kundasang"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
+      <div class="hero-overlay absolute inset-0"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="max-w-3xl">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 glass-pill border border-white/25 text-white text-xs font-medium mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span data-i18n="heroBadge">Jalan Sinisian, Pekan Kundasang · ~1.3 km from Bulatan Kubis / War Memorial</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-4">
+            <span data-i18n="heroTitle">Unobstructed Kinabalu Balcony Views in Cool Kundasang</span>
+          </h1>
+
+          <p class="text-mist-100 text-base sm:text-lg leading-relaxed max-w-2xl mb-7">
+            <span data-i18n="heroSubtitle">
+              Wake up to crisp highland air, sweeping Mount Kinabalu vistas, shared kitchen comfort, and open-air BBQ evenings at HL Highland Kundasang.
+            </span>
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="openBookingModal()"
+                    class="px-5 py-3 rounded-2xl bg-timber-500 hover:bg-timber-600 text-white font-semibold text-sm sm:text-base shadow-lg transition cursor-pointer">
+              <span data-i18n="heroPrimaryCta">Check Dates &amp; Book Direct</span>
+            </button>
+            <a href="#gallery"
+               class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 glass-pill text-white border border-white/30 font-semibold text-sm sm:text-base transition">
+              <span data-i18n="heroSecondaryCta">Explore Photo Gallery</span>
+            </a>
+            <a id="hero-whatsapp-link" href="https://wa.me/60178285522?text=Hello%20HL%20Highland%20Kundasang%2C%20I%20would%20like%20to%20ask%20about%20room%20availability."
+               target="_blank" rel="noopener noreferrer"
+               class="px-4 py-3 rounded-2xl bg-emerald-600/90 hover:bg-emerald-600 text-white font-semibold text-sm sm:text-base shadow transition inline-flex items-center gap-2">
+              <span>WhatsApp +60 17-828 5522</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         HIGHLIGHT STRIP — THEME & CORE FACILITIES
+         ===================================================================== -->
+    <section class="bg-pine-900 text-white py-8 border-b border-pine-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="p-4 rounded-2xl bg-pine-800/70 border border-pine-700/50">
+          <div class="text-timber-500 font-display font-bold text-sm" data-i18n="feat1Title">Kinabalu Balcony</div>
+          <p class="text-xs sm:text-sm text-mist-100 mt-1" data-i18n="feat1Desc">Panoramic highland terrace &amp; balcony overlooking Mount Kinabalu.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-pine-800/70 border border-pine-700/50">
+          <div class="text-timber-500 font-display font-bold text-sm" data-i18n="feat2Title">Shared Kitchen &amp; BBQ</div>
+          <p class="text-xs sm:text-sm text-mist-100 mt-1" data-i18n="feat2Desc">Cook warm meals in the shared kitchen or host a cool-air BBQ night.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-pine-800/70 border border-pine-700/50">
+          <div class="text-timber-500 font-display font-bold text-sm" data-i18n="feat3Title">Comfort Amenities</div>
+          <p class="text-xs sm:text-sm text-mist-100 mt-1" data-i18n="feat3Desc">Free WiFi, hot water shower, hairdryer &amp; common lounge/balcony.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-pine-800/70 border border-pine-700/50">
+          <div class="text-timber-500 font-display font-bold text-sm" data-i18n="feat4Title">Strategic Kundasang Spot</div>
+          <p class="text-xs sm:text-sm text-mist-100 mt-1" data-i18n="feat4Desc">Jalan Sinisian, ~1.3 km to Bulatan Kubis &amp; Kundasang War Memorial.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. ACCOMMODATION UNITS & REAL RATES
+         ===================================================================== -->
+    <section id="rooms" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-timber-600" data-i18n="roomsEyebrow">
+            Direct Booking Rates
+          </span>
+          <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-950 mt-1" data-i18n="roomsTitle">
+            Rooms &amp; Family Suites
+          </h2>
+          <p class="text-pine-800 text-sm sm:text-base mt-2 max-w-2xl" data-i18n="roomsSubtitle">
+            Choose between Direct Saver Rate or Instant Priority / Flexible (+15%) inside the booking flow, and customize with optional BBQ, breakfast, or dinner add-ons.
+          </p>
+        </div>
+
+        <!-- Rate Policy Comparison Pills -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-2xl bg-white border border-mist-200 shadow-xs">
+            <div class="font-bold text-pine-950" data-i18n="saverBadgeTitle">Direct Saver Rate (Base)</div>
+            <div class="text-pine-700 mt-0.5" data-i18n="saverBadgeDesc">100% full payment · Non-refundable · 1x free date change (7 days notice)</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-timber-50 border border-timber-500/30 shadow-xs">
+            <div class="font-bold text-timber-700" data-i18n="flexBadgeTitle">Instant Priority / Flexible (+15%)</div>
+            <div class="text-pine-800 mt-0.5" data-i18n="flexBadgeDesc">Free date change or cancellation up to 48 hours before check-in</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room Cards Grid -->
+      <div id="rooms-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Populated cleanly via JS + localized strings -->
+      </div>
+
+      <!-- Optional Add-ons Summary Bar -->
+      <div class="mt-10 p-5 sm:p-6 rounded-3xl bg-white border border-mist-200 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-display font-bold text-pine-950 text-base sm:text-lg" data-i18n="addonsTitle">
+              Optional Highland Add-Ons (Selectable in Booking Modal)
+            </h3>
+            <p class="text-xs sm:text-sm text-pine-700 mt-1" data-i18n="addonsSubtitle">
+              Enhance your stay with convenient local extras arranged directly with our team.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-medium">
+            <span class="px-3 py-1.5 rounded-full bg-pine-50 text-pine-900 border border-pine-100" data-i18n="addonPill1">
+              BBQ Equipment Set (+RM 45)
+            </span>
+            <span class="px-3 py-1.5 rounded-full bg-pine-50 text-pine-900 border border-pine-100" data-i18n="addonPill2">
+              Sarapan Pagi / Breakfast (+RM 18 / pax)
+            </span>
+            <span class="px-3 py-1.5 rounded-full bg-pine-50 text-pine-900 border border-pine-100" data-i18n="addonPill3">
+              Katering Makan Malam / Dinner (+RM 35 / pax · Vegetarian option)
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. INTERACTIVE GALLERY SECTION (#gallery)
+         ===================================================================== -->
+    <section id="gallery" class="py-16 sm:py-20 bg-mist-100 border-y border-mist-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-timber-600" data-i18n="galleryEyebrow">
+              Visual Showcase
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-950 mt-1" data-i18n="galleryTitle">
+              Highland &amp; Kinabalu Photo Gallery
+            </h2>
+            <p class="text-pine-800 text-sm sm:text-base mt-1" data-i18n="gallerySubtitle">
+              Filter by category or tap any photo to view in full-screen Lightbox.
+            </p>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div id="gallery-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Gallery Categories">
+            <button type="button" data-filter="all" class="gallery-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-pine-900 text-white shadow-xs cursor-pointer" data-i18n="filterAll">
+              All Photos
+            </button>
+            <button type="button" data-filter="balcony" class="gallery-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-pine-800 hover:bg-pine-50 border border-mist-200 cursor-pointer" data-i18n="filterBalcony">
+              Kinabalu Balcony View
+            </button>
+            <button type="button" data-filter="rooms" class="gallery-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-pine-800 hover:bg-pine-50 border border-mist-200 cursor-pointer" data-i18n="filterRooms">
+              Rooms &amp; Suites
+            </button>
+            <button type="button" data-filter="exterior" class="gallery-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white text-pine-800 hover:bg-pine-50 border border-mist-200 cursor-pointer" data-i18n="filterExterior">
+              Exterior &amp; Facilities
+            </button>
+          </div>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. ARRIVAL GUIDE, HILL ROAD TIP & IMPORTANT RULES
+         ===================================================================== -->
+    <section id="arrival" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-timber-600" data-i18n="arrivalEyebrow">
+          Guest Information
+        </span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-950 mt-1" data-i18n="arrivalTitle">
+          Check-In Times, Hill Road Tip &amp; Facilities
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Check-in & Check-out -->
+        <div class="p-6 rounded-3xl bg-white border border-mist-200 shadow-xs">
+          <div class="inline-flex items-center px-3 py-1 rounded-full bg-pine-100 text-pine-900 text-xs font-bold mb-4" data-i18n="checkinBadge">
+            Timings &amp; Rules
+          </div>
+          <h3 class="font-display font-bold text-lg text-pine-950 mb-3" data-i18n="checkinHeading">
+            Check-In: 3:00 PM · Check-Out: 11:00 AM
+          </h3>
+          <ul class="space-y-2.5 text-sm text-pine-800">
+            <li class="flex items-start gap-2">
+              <span class="text-timber-600 font-bold">•</span>
+              <span data-i18n="rule1">Check-in begins at 3:00 PM; check-out is at 11:00 AM so our team can prepare rooms for incoming guests.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-timber-600 font-bold">•</span>
+              <span data-i18n="rule2">Please keep outdoor balcony and terrace voices low at night to respect neighboring highland residences.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-timber-600 font-bold">•</span>
+              <span data-i18n="rule3">Clean and tidy shared kitchen utensils and BBQ equipment after use.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Steep Hill Road & Parking Tip -->
+        <div class="p-6 rounded-3xl bg-amber-50/80 border border-amber-300/80 shadow-xs">
+          <div class="inline-flex items-center px-3 py-1 rounded-full bg-amber-200/80 text-amber-950 text-xs font-bold mb-4" data-i18n="hillBadge">
+            Driving &amp; Parking Advisory
+          </div>
+          <h3 class="font-display font-bold text-lg text-pine-950 mb-3" data-i18n="hillHeading">
+            Jalan Sinisian Steep Climb (~45°) &amp; Sloped Parking
+          </h3>
+          <p class="text-sm text-pine-900 leading-relaxed mb-3" data-i18n="hillBody1">
+            The uphill approach to Highland Homestay Kundasang along Jalan Sinisian is quite steep (around 45 degrees) and the parking bay is slightly sloped.
+          </p>
+          <p class="text-sm text-pine-900 leading-relaxed font-medium" data-i18n="hillBody2">
+            Compact cars can drive up carefully with steady momentum and handbrake engaged when parked—we strongly recommend arriving before dark.
+          </p>
+        </div>
+
+        <!-- Facilities & Comfort -->
+        <div class="p-6 rounded-3xl bg-white border border-mist-200 shadow-xs">
+          <div class="inline-flex items-center px-3 py-1 rounded-full bg-pine-100 text-pine-900 text-xs font-bold mb-4" data-i18n="facBadge">
+            Included Facilities
+          </div>
+          <h3 class="font-display font-bold text-lg text-pine-950 mb-3" data-i18n="facHeading">
+            Highland Comforts Included
+          </h3>
+          <ul class="space-y-2.5 text-sm text-pine-800">
+            <li class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-pine-600 shrink-0"></span>
+              <span data-i18n="fac1">Free WiFi access</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-pine-600 shrink-0"></span>
+              <span data-i18n="fac2">Hot water heater in bathrooms</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-pine-600 shrink-0"></span>
+              <span data-i18n="fac3">Hairdryer available</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-pine-600 shrink-0"></span>
+              <span data-i18n="fac4">Shared kitchen for light cooking &amp; prep</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-pine-600 shrink-0"></span>
+              <span data-i18n="fac5">Common lounge &amp; Mount Kinabalu balcony</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LOCATION, GOOGLE MAPS & WAZE + DIRECT WHATSAPP
+         ===================================================================== -->
+    <section id="location" class="py-16 sm:py-20 bg-pine-950 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-timber-500" data-i18n="locEyebrow">
+              Location &amp; Navigation
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight" data-i18n="locTitle">
+              Highland Homestay Kundasang (HL Highland Kundasang)
+            </h2>
+            <p class="text-mist-100 text-sm sm:text-base leading-relaxed">
+              <strong class="text-white" data-i18n="locAddressLabel">Address:</strong>
+              Jalan Sinisian, Pekan Kundasang, 89300 Kundasang, Sabah
+              <span class="block text-emerald-300 text-xs sm:text-sm mt-1" data-i18n="locDistanceNote">
+                ~1.3 km from Bulatan Kubis Kundasang / Kundasang War Memorial
+              </span>
+            </p>
+
+            <div class="p-4 rounded-2xl bg-pine-900 border border-pine-800 text-xs sm:text-sm text-mist-100">
+              <span class="font-semibold text-white" data-i18n="officialWaLabel">Official WhatsApp:</span>
+              <a href="https://wa.me/60178285522?text=Hello%20HL%20Highland%20Kundasang%2C%20I%20need%20directions%20and%20booking%20assistance."
+                 target="_blank" rel="noopener noreferrer"
+                 class="ml-1.5 underline decoration-timber-500 text-timber-500 hover:text-amber-300 font-semibold">
+                +60 17-828 5522
+              </a>
+            </div>
+
+            <!-- Direct Navigation Buttons: Google Maps & Waze -->
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="https://www.google.com/maps/search/?api=1&query=Jalan+Sinisian+Pekan+Kundasang+89300+Kundasang+Sabah"
+                 target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-3 rounded-2xl bg-white text-pine-950 hover:bg-mist-100 font-semibold text-sm shadow transition inline-flex items-center gap-2">
+                <span>Google Maps</span>
+              </a>
+              <a href="https://waze.com/ul?q=Jalan%20Sinisian%20Pekan%20Kundasang%2089300%20Kundasang%20Sabah&navigate=yes"
+                 target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm shadow transition inline-flex items-center gap-2">
+                <span>Waze Navigation</span>
+              </a>
+              <button type="button" onclick="openBookingModal()"
+                      class="px-5 py-3 rounded-2xl bg-timber-500 hover:bg-timber-600 text-white font-semibold text-sm shadow transition cursor-pointer">
+                <span data-i18n="bookNowBtn">Book Direct</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Embedded Map Frame with Fallback -->
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl overflow-hidden border border-pine-800 bg-pine-900 shadow-xl aspect-[16/11] relative">
+              <iframe
+                title="Highland Homestay Kundasang Location Map"
+                src="https://maps.google.com/maps?q=Jalan%20Sinisian,%20Pekan%20Kundasang,%2089300%20Kundasang,%20Sabah&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       1. FOOTER & STICKY BOTTOM DEMO WARNING BANNER
+       ===================================================================== -->
+  <footer class="bg-pine-950 text-mist-100 border-t border-pine-800 pt-10 pb-20 sm:pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm">
+      <div>
+        <div class="font-display font-bold text-white">Highland Homestay Kundasang (HL Highland Kundasang)</div>
+        <div class="text-pine-100/80 mt-0.5">Jalan Sinisian, Pekan Kundasang, 89300 Kundasang, Sabah · WhatsApp: +60 17-828 5522</div>
+      </div>
+      <div class="flex flex-wrap gap-4 text-xs font-medium">
+        <a href="#rooms" class="hover:text-timber-500 transition" data-i18n="navRooms">Rooms &amp; Rates</a>
+        <a href="#gallery" class="hover:text-timber-500 transition" data-i18n="navGallery">Gallery</a>
+        <a href="#arrival" class="hover:text-timber-500 transition" data-i18n="navArrival">Arrival &amp; Rules</a>
+        <a href="#location" class="hover:text-timber-500 transition" data-i18n="navLocation">Location</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Demo Warning Banner -->
+  <div id="bottom-demo-banner" role="region" aria-label="Bottom Demo Warning Banner"
+       class="fixed bottom-0 inset-x-0 z-40 bg-amber-950/95 text-amber-100 border-t border-amber-700/70 px-3 py-2 text-xs font-medium shadow-lg glass-pill">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center">
+      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400 text-amber-950 shrink-0">
+        DEMO
+      </span>
+      <span data-i18n="demoBannerText">
+        DEMO ONLY: Sample design preview crafted for Highland Homestay Kundasang by @_HSTUDIO24. No real payments are accepted here.
+      </span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LIGHTBOX MODAL FOR GALLERY (#gallery)
+       ===================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden modal-backdrop items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+    <div class="relative max-w-5xl w-full bg-pine-950 text-white rounded-3xl overflow-hidden border border-pine-700 shadow-2xl">
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-pine-800">
+        <span id="lightbox-category" class="text-xs font-bold uppercase tracking-wider text-timber-500"></span>
+        <button type="button" onclick="closeLightbox()" class="px-3 py-1 rounded-xl bg-pine-800 hover:bg-pine-700 text-xs font-semibold cursor-pointer">
+          ✕ <span data-i18n="closeBtn">Close</span>
+        </button>
+      </div>
+
+      <div class="relative bg-black flex items-center justify-center max-h-[70vh] overflow-hidden">
+        <img id="lightbox-img" src="" alt="" class="max-h-[70vh] w-auto max-w-full object-contain" />
+        <button type="button" onclick="stepLightbox(-1)" aria-label="Previous photo"
+                class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-pine-950/80 hover:bg-pine-900 border border-white/20 text-white flex items-center justify-center font-bold cursor-pointer">
+          ‹
+        </button>
+        <button type="button" onclick="stepLightbox(1)" aria-label="Next photo"
+                class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-pine-950/80 hover:bg-pine-900 border border-white/20 text-white flex items-center justify-center font-bold cursor-pointer">
+          ›
+        </button>
+      </div>
+
+      <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-pine-900/90">
+        <p id="lightbox-caption" class="text-sm text-mist-100"></p>
+        <span id="lightbox-counter" class="text-xs text-pine-100/70 font-mono"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       6. TWO-STEP BOOKING MODAL + DEMO E-VOUCHER (PNG EXPORT & WHATSAPP)
+       ===================================================================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden modal-backdrop items-start sm:items-center justify-center p-2 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Direct Booking Modal">
+    <div class="relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-mist-200 overflow-hidden my-4">
+      <!-- Modal Header -->
+      <div class="px-5 sm:px-7 py-4 bg-pine-900 text-white flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] uppercase tracking-wider font-bold text-timber-500" data-i18n="modalTag">
+            HL Highland Kundasang · Direct Demo Booking
+          </div>
+          <h3 id="modal-step-title" class="font-display text-lg sm:text-xl font-bold" data-i18n="step1Heading">
+            Step 1 of 2: Dates, Room, Rate &amp; Add-Ons
+          </h3>
+        </div>
+        <button type="button" onclick="closeBookingModal()" class="px-3 py-1.5 rounded-xl bg-pine-800 hover:bg-pine-700 text-xs font-semibold cursor-pointer">
+          ✕ <span data-i18n="closeBtn">Close</span>
+        </button>
+      </div>
+
+      <!-- Inline Feedback Banner (replaces alert/confirm) -->
+      <div id="modal-notice" class="hidden mx-5 sm:mx-7 mt-4 px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium border"></div>
+
+      <!-- STEP 1: DATES, GUESTS, ROOM, RATE PLAN, ADD-ONS & GUEST DETAILS -->
+      <form id="booking-step-1" onsubmit="goToStep2(event)" class="p-5 sm:p-7 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left Inputs (7 cols) -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Dates & Guests -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-pine-900 mb-1" for="checkin-date" data-i18n="lblCheckin">Check-In (3:00 PM)</label>
+                <input id="checkin-date" type="date" required onchange="recalcBooking()"
+                       class="w-full px-3 py-2.5 rounded-xl border border-mist-200 text-sm focus:outline-none focus:ring-2 focus:ring-pine-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-pine-900 mb-1" for="checkout-date" data-i18n="lblCheckout">Check-Out (11:00 AM)</label>
+                <input id="checkout-date" type="date" required onchange="recalcBooking()"
+                       class="w-full px-3 py-2.5 rounded-xl border border-mist-200 text-sm focus:outline-none focus:ring-2 focus:ring-pine-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-pine-900 mb-1" for="guest-count" data-i18n="lblGuests">Guests (Pax)</label>
+                <input id="guest-count" type="number" min="1" max="15" value="2" required onchange="recalcBooking()"
+                       class="w-full px-3 py-2.5 rounded-xl border border-mist-200 text-sm focus:outline-none focus:ring-2 focus:ring-pine-600" />
+              </div>
+            </div>
+
+            <!-- Room Unit Selection -->
+            <div>
+              <label class="block text-xs font-bold text-pine-900 mb-1.5" for="room-select" data-i18n="lblRoom">Accommodation Unit</label>
+              <select id="room-select" onchange="recalcBooking()"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-mist-200 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-pine-600">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+
+            <!-- Rate Plan Selection -->
+            <div>
+              <span class="block text-xs font-bold text-pine-900 mb-2" data-i18n="lblRatePlan">Rate Plan Option</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-start gap-2.5 p-3.5 rounded-2xl border border-mist-200 hover:border-pine-600 cursor-pointer bg-mist-50/70">
+                  <input type="radio" name="ratePlan" value="saver" checked onchange="recalcBooking()" class="mt-1 accent-pine-800" />
+                  <div class="text-xs">
+                    <div class="font-bold text-pine-950" data-i18n="rateSaverName">Direct Saver Rate</div>
+                    <div class="text-pine-700 mt-0.5" data-i18n="rateSaverDesc">100% full payment, non-refundable, 1x free date change (7 days notice).</div>
+                  </div>
+                </label>
+                <label class="flex items-start gap-2.5 p-3.5 rounded-2xl border border-mist-200 hover:border-timber-600 cursor-pointer bg-timber-50/60">
+                  <input type="radio" name="ratePlan" value="flexible" onchange="recalcBooking()" class="mt-1 accent-timber-600" />
+                  <div class="text-xs">
+                    <div class="font-bold text-timber-700" data-i18n="rateFlexName">Instant Priority / Flexible (+15%)</div>
+                    <div class="text-pine-800 mt-0.5" data-i18n="rateFlexDesc">Free date change or cancellation up to 48 hours before check-in.</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Optional Add-Ons -->
+            <div>
+              <span class="block text-xs font-bold text-pine-900 mb-2" data-i18n="lblAddons">Optional Add-Ons</span>
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <label class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-mist-200 cursor-pointer hover:bg-mist-50">
+                  <div class="flex items-center gap-2.5">
+                    <input id="addon-bbq" type="checkbox" onchange="recalcBooking()" class="w-4 h-4 accent-pine-800" />
+                    <span class="font-medium text-pine-950" data-i18n="addonBbqLabel">BBQ Equipment Set (per stay)</span>
+                  </div>
+                  <span class="font-bold text-pine-800">+RM 45</span>
+                </label>
+
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-mist-200">
+                  <label class="flex items-center gap-2.5 cursor-pointer">
+                    <input id="addon-breakfast" type="checkbox" onchange="recalcBooking()" class="w-4 h-4 accent-pine-800" />
+                    <span class="font-medium text-pine-950" data-i18n="addonBreakfastLabel">Sarapan Pagi / Breakfast (RM 18 / pax)</span>
+                  </label>
+                  <input id="addon-breakfast-qty" type="number" min="1" max="15" value="2" onchange="recalcBooking()"
+                         class="w-16 px-2 py-1 rounded-lg border border-mist-200 text-center text-xs font-semibold" />
+                </div>
+
+                <div class="p-3 rounded-2xl border border-mist-200 space-y-2">
+                  <div class="flex items-center justify-between gap-3">
+                    <label class="flex items-center gap-2.5 cursor-pointer">
+                      <input id="addon-dinner" type="checkbox" onchange="recalcBooking()" class="w-4 h-4 accent-pine-800" />
+                      <span class="font-medium text-pine-950" data-i18n="addonDinnerLabel">Katering Makan Malam / Dinner (RM 35 / pax)</span>
+                    </label>
+                    <input id="addon-dinner-qty" type="number" min="1" max="15" value="2" onchange="recalcBooking()"
+                           class="w-16 px-2 py-1 rounded-lg border border-mist-200 text-center text-xs font-semibold" />
+                  </div>
+                  <label class="flex items-center gap-2 pl-6 text-xs text-pine-800 cursor-pointer">
+                    <input id="addon-dinner-veg" type="checkbox" onchange="recalcBooking()" class="accent-emerald-700" />
+                    <span data-i18n="addonDinnerVeg">Include Vegetarian meal option</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Guest Info -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-pine-900 mb-1" for="guest-name" data-i18n="lblName">Full Name</label>
+                <input id="guest-name" type="text" required placeholder="e.g. Aiman Hakimi"
+                       class="w-full px-3 py-2.5 rounded-xl border border-mist-200 text-sm focus:outline-none focus:ring-2 focus:ring-pine-600" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-pine-900 mb-1" for="guest-phone" data-i18n="lblPhone">Guest Phone / WhatsApp</label>
+                <input id="guest-phone" type="tel" required placeholder="e.g. +60 12-345 6789"
+                       class="w-full px-3 py-2.5 rounded-xl border border-mist-200 text-sm focus:outline-none focus:ring-2 focus:ring-pine-600" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-pine-900 mb-1" for="guest-notes" data-i18n="lblNotes">Arrival Notes / Special Requests</label>
+              <input id="guest-notes" type="text" placeholder="e.g. Arriving around 4:30 PM, compact car"
+                     class="w-full px-3 py-2.5 rounded-xl border border-mist-200 text-sm focus:outline-none focus:ring-2 focus:ring-pine-600" />
+            </div>
+          </div>
+
+          <!-- Right Live Summary Card (5 cols) -->
+          <div class="lg:col-span-5">
+            <div class="p-5 rounded-3xl bg-pine-950 text-white space-y-4 sticky top-4">
+              <div class="flex items-center justify-between border-b border-pine-800 pb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-timber-500" data-i18n="summaryTitle">Live Price Summary</span>
+                <span id="summary-nights-badge" class="px-2.5 py-0.5 rounded-full bg-pine-800 text-xs font-semibold">1 Night</span>
+              </div>
+
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div class="flex justify-between">
+                  <span class="text-mist-100/80" data-i18n="sumRoomLabel">Room Rate</span>
+                  <span id="sum-room-cost" class="font-semibold">RM 165</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-mist-100/80" data-i18n="sumRatePlanLabel">Plan Adjustment</span>
+                  <span id="sum-plan-cost" class="font-semibold">RM 0 (Saver)</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-mist-100/80" data-i18n="sumAddonsLabel">Optional Add-Ons</span>
+                  <span id="sum-addons-cost" class="font-semibold">RM 0</span>
+                </div>
+              </div>
+
+              <div class="border-t border-pine-800 pt-3 flex items-baseline justify-between">
+                <span class="text-sm font-bold text-mist-100" data-i18n="sumTotalLabel">Estimated Demo Total</span>
+                <span id="sum-total-cost" class="font-display text-2xl font-extrabold text-timber-500">RM 165</span>
+              </div>
+
+              <p class="text-[11px] text-amber-200/90 bg-amber-950/70 border border-amber-700/40 rounded-xl p-2.5" data-i18n="demoMiniNote">
+                Demo preview only: No real charge or financial transaction occurs.
+              </p>
+
+              <button type="submit"
+                      class="w-full py-3 rounded-2xl bg-timber-500 hover:bg-timber-600 text-white font-bold text-sm shadow-lg transition cursor-pointer">
+                <span data-i18n="nextStepBtn">Continue to Step 2: DuitNow QR</span> →
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <!-- STEP 2: DUITNOW QR PAYMENT + RECEIPT UPLOAD -> GENERATE DEMO E-VOUCHER -->
+      <div id="booking-step-2" class="hidden p-5 sm:p-7 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- DuitNow QR & Safe Demo Account -->
+          <div class="p-5 rounded-3xl bg-mist-50 border border-mist-200 flex flex-col items-center text-center space-y-3">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-bold" data-i18n="qrDemoBadge">
+              DEMO DUITNOW QR PREVIEW
+            </span>
+            <h4 class="font-display font-bold text-pine-950 text-base" data-i18n="qrHeading">
+              Scan Demo DuitNow QR or Transfer to Placeholder Account
+            </h4>
+
+            <!-- Clean SVG DuitNow Demo QR Code -->
+            <div class="p-3 bg-white rounded-2xl border border-mist-200 shadow-xs">
+              <svg width="168" height="168" viewBox="0 0 168 168" xmlns="http://www.w3.org/2000/svg" aria-label="Demo DuitNow QR Code">
+                <rect width="168" height="168" fill="#ffffff" />
+                <!-- Corner finder patterns -->
+                <rect x="12" y="12" width="40" height="40" rx="6" fill="none" stroke="#0b1914" stroke-width="6" />
+                <rect x="24" y="24" width="16" height="16" rx="2" fill="#9d174d" />
+                <rect x="116" y="12" width="40" height="40" rx="6" fill="none" stroke="#0b1914" stroke-width="6" />
+                <rect x="128" y="24" width="16" height="16" rx="2" fill="#9d174d" />
+                <rect x="12" y="116" width="40" height="40" rx="6" fill="none" stroke="#0b1914" stroke-width="6" />
+                <rect x="24" y="128" width="16" height="16" rx="2" fill="#9d174d" />
+                <!-- Stylized QR matrix blocks -->
+                <rect x="64" y="16" width="10" height="10" fill="#0b1914" />
+                <rect x="84" y="16" width="10" height="10" fill="#0b1914" />
+                <rect x="64" y="36" width="10" height="10" fill="#0b1914" />
+                <rect x="94" y="36" width="10" height="10" fill="#0b1914" />
+                <rect x="16" y="64" width="12" height="12" fill="#0b1914" />
+                <rect x="38" y="74" width="12" height="12" fill="#0b1914" />
+                <rect x="64" y="64" width="40" height="40" rx="8" fill="#fdf2f8" stroke="#9d174d" stroke-width="2" />
+                <text x="84" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#9d174d">DEMO</text>
+                <rect x="116" y="64" width="12" height="12" fill="#0b1914" />
+                <rect x="138" y="84" width="12" height="12" fill="#0b1914" />
+                <rect x="64" y="116" width="12" height="12" fill="#0b1914" />
+                <rect x="86" y="126" width="12" height="12" fill="#0b1914" />
+                <rect x="116" y="116" width="12" height="12" fill="#0b1914" />
+                <rect x="136" y="136" width="14" height="14" fill="#0b1914" />
+              </svg>
+            </div>
+
+            <div class="w-full p-3 rounded-2xl bg-white border border-mist-200 text-xs sm:text-sm font-mono font-semibold text-pine-950">
+              Maybank · 0000 0000 0000 · Demo Only
+            </div>
+            <div class="text-sm font-bold text-pine-900">
+              <span data-i18n="payAmountLabel">Amount to Preview:</span>
+              <span id="step2-amount" class="text-timber-700 text-base ml-1">RM 165</span>
+            </div>
+          </div>
+
+          <!-- Receipt Screenshot Upload & Generate E-Voucher -->
+          <div class="p-5 rounded-3xl bg-white border border-mist-200 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <h4 class="font-display font-bold text-pine-950 text-base" data-i18n="uploadHeading">
+                Upload Payment Receipt Screenshot (Demo)
+              </h4>
+              <p class="text-xs text-pine-700" data-i18n="uploadDesc">
+                Select any sample image or screenshot to preview receipt attachment on your Demo Booking E-Voucher.
+              </p>
+
+              <label class="block">
+                <input id="receipt-file-input" type="file" accept="image/*" onchange="handleReceiptUpload(event)"
+                       class="block w-full text-xs text-pine-800 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-pine-900 file:text-white hover:file:bg-pine-800 cursor-pointer" />
+              </label>
+
+              <div id="receipt-preview-box" class="hidden rounded-2xl border border-mist-200 p-2 bg-mist-50">
+                <img id="receipt-preview-img" src="" alt="Uploaded receipt screenshot preview" class="max-h-40 w-full object-contain rounded-xl" />
+                <p id="receipt-file-name" class="text-[11px] text-pine-700 mt-1.5 font-medium truncate"></p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+              <button type="button" onclick="backToStep1()"
+                      class="px-4 py-3 rounded-2xl border border-mist-200 text-pine-900 hover:bg-mist-50 font-semibold text-xs sm:text-sm cursor-pointer">
+                ← <span data-i18n="backStep1Btn">Back</span>
+              </button>
+              <button type="button" onclick="generateDemoVoucher()"
+                      class="flex-1 py-3 px-4 rounded-2xl bg-pine-900 hover:bg-pine-800 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+                <span data-i18n="generateVoucherBtn">Generate Demo Booking E-Voucher</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 / E-VOUCHER VIEW: DOWNLOAD PNG & SEND TO WHATSAPP +60 17-828 5522 -->
+      <div id="booking-voucher-view" class="hidden p-5 sm:p-7 space-y-5">
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs sm:text-sm font-medium">
+          <span class="font-bold" data-i18n="voucherReadyBadge">Demo E-Voucher Generated!</span>
+          <span data-i18n="voucherReadySub"> Download as a PNG image or send directly to Highland Homestay Kundasang via WhatsApp (+60 17-828 5522).</span>
+        </div>
+
+        <!-- Visual E-Voucher Card -->
+        <div id="voucher-card" class="p-5 sm:p-6 rounded-3xl bg-pine-950 text-white border border-pine-800 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2 border-b border-pine-800 pb-4">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">DEMO ONLY · NOT A CONFIRMED TAX INVOICE</div>
+              <h4 class="font-display text-xl font-extrabold mt-0.5">Highland Homestay Kundasang (HL Highland Kundasang)</h4>
+              <div class="text-xs text-mist-100/80">Jalan Sinisian, Pekan Kundasang, 89300 Kundasang, Sabah</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-mist-100/70">Booking Ref</div>
+              <div id="voucher-ref" class="font-mono font-bold text-timber-500 text-sm">HLK-DEMO-0000</div>
+            </div>
+          </div>
+
+          <div id="voucher-details-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Hidden Canvas used to render downloadable PNG -->
+        <canvas id="voucher-canvas" width="960" height="620" class="hidden"></canvas>
+
+        <!-- Action Buttons: Download PNG + Send to WhatsApp +60 17-828 5522 -->
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3 justify-between items-stretch sm:items-center pt-1">
+          <button type="button" onclick="backToStep1()"
+                  class="px-4 py-2.5 rounded-2xl border border-mist-200 text-pine-900 hover:bg-mist-50 font-semibold text-xs sm:text-sm cursor-pointer">
+            ← <span data-i18n="editBookingBtn">Edit Booking</span>
+          </button>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="button" onclick="downloadVoucherPNG()"
+                    class="px-5 py-3 rounded-2xl bg-timber-600 hover:bg-timber-700 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+              <span data-i18n="downloadPngBtn">Download E-Voucher (PNG)</span>
+            </button>
+
+            <a id="voucher-whatsapp-btn" href="https://wa.me/60178285522" target="_blank" rel="noopener noreferrer"
+               class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow transition text-center inline-flex items-center justify-center gap-2">
+              <span data-i18n="sendWhatsappBtn">Send to WhatsApp (+60 17-828 5522)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION DATA & VANILLA JAVASCRIPT LOGIC
+       ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. ROOMS DATA (Real rates & capacities specified in prompt)
+    // -----------------------------------------------------------------------
+    const ROOMS = [
+      {
+        id: 'double-triple',
+        maxPax: 3,
+        basePrice: 165,
+        img: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=80',
+        fallback: 'https://placehold.co/800x520/1b3b30/f3f8f6?text=Double+%2F+Comfort+Triple+Room+%7C+RM+165',
+        i18n: {
+          en: {
+            name: 'Double / Comfort Triple Room (2–3 Pax)',
+            rateLabel: 'RM 165 / night',
+            desc: 'Hill/landmark view, private bathroom, electric kettle, and access to outdoor dining area.'
+          },
+          bm: {
+            name: 'Bilik Double / Comfort Triple (2–3 Pax)',
+            rateLabel: 'RM 165 / malam',
+            desc: 'Pemandangan bukit/landmark, bilik air peribadi, cerek elektrik, dan ruang makan luar.'
+          },
+          zh: {
+            name: '双人 / 舒适三人房（2–3 位住客）',
+            rateLabel: 'RM 165 / 晚',
+            desc: '山丘/地标景观、独立卫浴、电热水壶及户外用餐区。'
+          }
+        }
+      },
+      {
+        id: 'family-suite',
+        maxPax: 4,
+        basePrice: 240,
+        img: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1000&q=80',
+        fallback: 'https://placehold.co/800x520/1b3b30/f3f8f6?text=Family+Suite+%2F+Double+or+Twin+%7C+RM+240',
+        i18n: {
+          en: {
+            name: 'Family Suite / Double or Twin Room (4 Pax)',
+            rateLabel: 'RM 240 / night',
+            desc: '2 Queen beds / sofa bed arrangement with a direct view of Mount Kinabalu.'
+          },
+          bm: {
+            name: 'Suite Keluarga / Bilik Double atau Twin (4 Pax)',
+            rateLabel: 'RM 240 / malam',
+            desc: '2 katil Queen / katil sofa dengan pemandangan terus menghadap Gunung Kinabalu.'
+          },
+          zh: {
+            name: '家庭套房 / 双床或大床房（4 位住客）',
+            rateLabel: 'RM 240 / 晚',
+            desc: '配备 2 张大床 / 沙发床，可直接眺望神山（京那巴鲁山）。'
+          }
+        }
+      },
+      {
+        id: 'king-mountain-suite',
+        maxPax: 5,
+        basePrice: 320,
+        img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80',
+        fallback: 'https://placehold.co/800x520/1b3b30/f3f8f6?text=Suite+with+Mountain+View+%2F+King+Suite+%7C+RM+320',
+        i18n: {
+          en: {
+            name: 'Suite with Mountain View / King Suite (5 Pax)',
+            rateLabel: 'RM 320 / night',
+            desc: '2 King beds, spacious 441 ft², and window/balcony directly facing Mount Kinabalu.'
+          },
+          bm: {
+            name: 'Suite Pemandangan Gunung / King Suite (5 Pax)',
+            rateLabel: 'RM 320 / malam',
+            desc: '2 katil King, ruang luas 441 ft², serta tingkap/balkoni menghadap terus Gunung Kinabalu.'
+          },
+          zh: {
+            name: '山景套房 / 特大床套房（5 位住客）',
+            rateLabel: 'RM 320 / 晚',
+            desc: '2 张特大床、宽敞 441 平方英尺空间，窗台/阳台正对神山。'
+          }
+        }
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. GALLERY ITEMS (Balcony Mount Kinabalu, Mountain Window Rooms,
+    //    Multi-level Timber/Modern Highland Stay Morning & Evening/Night)
+    // -----------------------------------------------------------------------
+    const GALLERY_ITEMS = [
+      {
+        id: 'g1',
+        category: 'balcony',
+        img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
+        fallback: 'https://placehold.co/900x600/122921/f3f8f6?text=Balcony+Mount+Kinabalu+Morning+View',
+        i18n: {
+          en: { cat: 'Kinabalu Balcony View', cap: 'Morning highland balcony view toward majestic granite peaks in cool mountain air.' },
+          bm: { cat: 'Kinabalu Balcony View', cap: 'Pemandangan balkoni tanah tinggi waktu pagi ke arah puncak gunung berbatu yang sejuk.' },
+          zh: { cat: 'Kinabalu Balcony View', cap: '清晨山间露台眺望壮丽山峰与清凉高地云雾。' }
+        }
+      },
+      {
+        id: 'g2',
+        category: 'balcony',
+        img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
+        fallback: 'https://placehold.co/900x600/122921/f3f8f6?text=Highland+Valley+Balcony+Vista',
+        i18n: {
+          en: { cat: 'Kinabalu Balcony View', cap: 'Sweeping highland valley and ridge horizon enjoyed from the open balcony terrace.' },
+          bm: { cat: 'Kinabalu Balcony View', cap: 'Pemandangan lembah dan permatang tanah tinggi yang luas dari balkoni terbuka.' },
+          zh: { cat: 'Kinabalu Balcony View', cap: '从高地阳台俯瞰开阔山谷与连绵山脊景色。' }
+        }
+      },
+      {
+        id: 'g3',
+        category: 'rooms',
+        img: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80',
+        fallback: 'https://placehold.co/900x600/1b3b30/f3f8f6?text=Suite+With+Large+Mountain+Window',
+        i18n: {
+          en: { cat: 'Rooms & Suites', cap: 'Suite bedroom framed with wide windows looking out to mountain scenery.' },
+          bm: { cat: 'Rooms & Suites', cap: 'Bilik suite dengan tingkap luas menghadap pemandangan pergunungan.' },
+          zh: { cat: 'Rooms & Suites', cap: '配备大窗景的套房卧室，推窗即见山峦风光。' }
+        }
+      },
+      {
+        id: 'g4',
+        category: 'rooms',
+        img: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80',
+        fallback: 'https://placehold.co/900x600/1b3b30/f3f8f6?text=Spacious+Family+Suite+Interior',
+        i18n: {
+          en: { cat: 'Rooms & Suites', cap: 'Cozy suite interior designed for families and groups staying in Kundasang.' },
+          bm: { cat: 'Rooms & Suites', cap: 'Ruang dalaman suite yang selesa untuk keluarga dan rombongan di Kundasang.' },
+          zh: { cat: 'Rooms & Suites', cap: '温馨舒适的套房空间，适合家庭与结伴出游入住。' }
+        }
+      },
+      {
+        id: 'g5',
+        category: 'exterior',
+        img: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1200&q=80',
+        fallback: 'https://placehold.co/900x600/265243/f3f8f6?text=Multi-Level+Timber+Highland+Stay+Morning',
+        i18n: {
+          en: { cat: 'Exterior & Facilities', cap: 'Multi-level modern & timber highland stay house nestled among greenery in morning light.' },
+          bm: { cat: 'Exterior & Facilities', cap: 'Rumah penginapan kayu & moden bertingkat dikelilingi kehijauan pada waktu pagi.' },
+          zh: { cat: 'Exterior & Facilities', cap: '晨光中的多层现代与木质高地民宿建筑，绿意环绕。' }
+        }
+      },
+      {
+        id: 'g6',
+        category: 'exterior',
+        img: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80',
+        fallback: 'https://placehold.co/900x600/0b1914/f3f8f6?text=Warm+Evening+Lights+Highland+Retreat',
+        i18n: {
+          en: { cat: 'Exterior & Facilities', cap: 'Warm evening & night glow across the highland stay after cool mountain mist settles.' },
+          bm: { cat: 'Exterior & Facilities', cap: 'Cahaya lampu malam yang hangat di rumah tanah tinggi apabila kabus senja turun.' },
+          zh: { cat: 'Exterior & Facilities', cap: '夜幕与薄雾降临后，高地民宿亮起温暖灯光。' }
+        }
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. TRANSLATIONS DICTIONARY (EN / BM / 中文)
+    // -----------------------------------------------------------------------
+    const TRANSLATIONS = {
+      en: {
+        demoBannerText: 'DEMO ONLY: Sample design preview crafted for Highland Homestay Kundasang by @_HSTUDIO24. No real payments are accepted here.',
+        navRooms: 'Rooms & Rates',
+        navGallery: 'Gallery',
+        navArrival: 'Arrival & Rules',
+        navLocation: 'Location',
+        bookNowBtn: 'Book Direct',
+        heroBadge: 'Jalan Sinisian, Pekan Kundasang · ~1.3 km from Bulatan Kubis / War Memorial',
+        heroTitle: 'Unobstructed Kinabalu Balcony Views in Cool Kundasang',
+        heroSubtitle: 'Wake up to crisp highland air, sweeping Mount Kinabalu vistas, shared kitchen comfort, and open-air BBQ evenings at HL Highland Kundasang.',
+        heroPrimaryCta: 'Check Dates & Book Direct',
+        heroSecondaryCta: 'Explore Photo Gallery',
+        feat1Title: 'Kinabalu Balcony',
+        feat1Desc: 'Panoramic highland terrace & balcony overlooking Mount Kinabalu.',
+        feat2Title: 'Shared Kitchen & BBQ',
+        feat2Desc: 'Cook warm meals in the shared kitchen or host a cool-air BBQ night.',
+        feat3Title: 'Comfort Amenities',
+        feat3Desc: 'Free WiFi, hot water shower, hairdryer & common lounge/balcony.',
+        feat4Title: 'Strategic Kundasang Spot',
+        feat4Desc: 'Jalan Sinisian, ~1.3 km to Bulatan Kubis & Kundasang War Memorial.',
+        roomsEyebrow: 'Direct Booking Rates',
+        roomsTitle: 'Rooms & Family Suites',
+        roomsSubtitle: 'Choose between Direct Saver Rate or Instant Priority / Flexible (+15%) inside the booking flow, and customize with optional BBQ, breakfast, or dinner add-ons.',
+        saverBadgeTitle: 'Direct Saver Rate (Base)',
+        saverBadgeDesc: '100% full payment · Non-refundable · 1x free date change (7 days notice)',
+        flexBadgeTitle: 'Instant Priority / Flexible (+15%)',
+        flexBadgeDesc: 'Free date change or cancellation up to 48 hours before check-in',
+        selectRoomBtn: 'Select This Room',
+        addonsTitle: 'Optional Highland Add-Ons (Selectable in Booking Modal)',
+        addonsSubtitle: 'Enhance your stay with convenient local extras arranged directly with our team.',
+        addonPill1: 'BBQ Equipment Set (+RM 45)',
+        addonPill2: 'Sarapan Pagi / Breakfast (+RM 18 / pax)',
+        addonPill3: 'Katering Makan Malam / Dinner (+RM 35 / pax · Vegetarian option)',
+        galleryEyebrow: 'Visual Showcase',
+        galleryTitle: 'Highland & Kinabalu Photo Gallery',
+        gallerySubtitle: 'Filter by category or tap any photo to view in full-screen Lightbox.',
+        filterAll: 'All Photos',
+        filterBalcony: 'Kinabalu Balcony View',
+        filterRooms: 'Rooms & Suites',
+        filterExterior: 'Exterior & Facilities',
+        arrivalEyebrow: 'Guest Information',
+        arrivalTitle: 'Check-In Times, Hill Road Tip & Facilities',
+        checkinBadge: 'Timings & Rules',
+        checkinHeading: 'Check-In: 3:00 PM · Check-Out: 11:00 AM',
+        rule1: 'Check-in begins at 3:00 PM; check-out is at 11:00 AM so our team can prepare rooms for incoming guests.',
+        rule2: 'Please keep outdoor balcony and terrace voices low at night to respect neighboring highland residences.',
+        rule3: 'Clean and tidy shared kitchen utensils and BBQ equipment after use.',
+        hillBadge: 'Driving & Parking Advisory',
+        hillHeading: 'Jalan Sinisian Steep Climb (~45°) & Sloped Parking',
+        hillBody1: 'The uphill approach to Highland Homestay Kundasang along Jalan Sinisian is quite steep (around 45 degrees) and the parking bay is slightly sloped.',
+        hillBody2: 'Compact cars can drive up carefully with steady momentum and handbrake engaged when parked—we strongly recommend arriving before dark.',
+        facBadge: 'Included Facilities',
+        facHeading: 'Highland Comforts Included',
+        fac1: 'Free WiFi access',
+        fac2: 'Hot water heater in bathrooms',
+        fac3: 'Hairdryer available',
+        fac4: 'Shared kitchen for light cooking & prep',
+        fac5: 'Common lounge & Mount Kinabalu balcony',
+        locEyebrow: 'Location & Navigation',
+        locTitle: 'Highland Homestay Kundasang (HL Highland Kundasang)',
+        locAddressLabel: 'Address:',
+        locDistanceNote: '~1.3 km from Bulatan Kubis Kundasang / Kundasang War Memorial',
+        officialWaLabel: 'Official WhatsApp:',
+        closeBtn: 'Close',
+        modalTag: 'HL Highland Kundasang · Direct Demo Booking',
+        step1Heading: 'Step 1 of 2: Dates, Room, Rate & Add-Ons',
+        lblCheckin: 'Check-In (3:00 PM)',
+        lblCheckout: 'Check-Out (11:00 AM)',
+        lblGuests: 'Guests (Pax)',
+        lblRoom: 'Accommodation Unit',
+        lblRatePlan: 'Rate Plan Option',
+        rateSaverName: 'Direct Saver Rate',
+        rateSaverDesc: '100% full payment, non-refundable, 1x free date change (7 days notice).',
+        rateFlexName: 'Instant Priority / Flexible (+15%)',
+        rateFlexDesc: 'Free date change or cancellation up to 48 hours before check-in.',
+        lblAddons: 'Optional Add-Ons',
+        addonBbqLabel: 'BBQ Equipment Set (per stay)',
+        addonBreakfastLabel: 'Sarapan Pagi / Breakfast (RM 18 / pax)',
+        addonDinnerLabel: 'Katering Makan Malam / Dinner (RM 35 / pax)',
+        addonDinnerVeg: 'Include Vegetarian meal option',
+        lblName: 'Full Name',
+        lblPhone: 'Guest Phone / WhatsApp',
+        lblNotes: 'Arrival Notes / Special Requests',
+        summaryTitle: 'Live Price Summary',
+        sumRoomLabel: 'Room Rate',
+        sumRatePlanLabel: 'Plan Adjustment',
+        sumAddonsLabel: 'Optional Add-Ons',
+        sumTotalLabel: 'Estimated Demo Total',
+        demoMiniNote: 'Demo preview only: No real charge or financial transaction occurs.',
+        nextStepBtn: 'Continue to Step 2: DuitNow QR',
+        qrDemoBadge: 'DEMO DUITNOW QR PREVIEW',
+        qrHeading: 'Scan Demo DuitNow QR or Transfer to Placeholder Account',
+        payAmountLabel: 'Amount to Preview:',
+        uploadHeading: 'Upload Payment Receipt Screenshot (Demo)',
+        uploadDesc: 'Select any sample image or screenshot to preview receipt attachment on your Demo Booking E-Voucher.',
+        backStep1Btn: 'Back',
+        generateVoucherBtn: 'Generate Demo Booking E-Voucher',
+        voucherReadyBadge: 'Demo E-Voucher Generated!',
+        voucherReadySub: ' Download as a PNG image or send directly to Highland Homestay Kundasang via WhatsApp (+60 17-828 5522).',
+        editBookingBtn: 'Edit Booking',
+        downloadPngBtn: 'Download E-Voucher (PNG)',
+        sendWhatsappBtn: 'Send to WhatsApp (+60 17-828 5522)'
+      },
+      bm: {
+        demoBannerText: 'DEMO SAHAJA: Pratonton reka bentuk sampel untuk Highland Homestay Kundasang oleh @_HSTUDIO24. Tiada bayaran sebenar diterima di sini.',
+        navRooms: 'Bilik & Kadar',
+        navGallery: 'Galeri',
+        navArrival: 'Ketibaan & Peraturan',
+        navLocation: 'Lokasi',
+        bookNowBtn: 'Tempah Terus',
+        heroBadge: 'Jalan Sinisian, Pekan Kundasang · ~1.3 km dari Bulatan Kubis / Kundasang War Memorial',
+        heroTitle: 'Pemandangan Balkoni Kinabalu Tanpa Halangan di Kundasang',
+        heroSubtitle: 'Nikmati udara tanah tinggi yang segar, pemandangan Gunung Kinabalu, dapur berkongsi, dan suasana BBQ nyaman di HL Highland Kundasang.',
+        heroPrimaryCta: 'Semak Tarikh & Tempah Terus',
+        heroSecondaryCta: 'Lihat Galeri Foto',
+        feat1Title: 'Balkoni Kinabalu',
+        feat1Desc: 'Balkoni & ruang terbuka tanah tinggi menghadap Gunung Kinabalu.',
+        feat2Title: 'Dapur Berkongsi & BBQ',
+        feat2Desc: 'Masak hidangan ringan di dapur berkongsi atau bersantai BBQ malam.',
+        feat3Title: 'Kemudahan Selesa',
+        feat3Desc: 'WiFi percuma, water heater, hairdryer & ruang tamu/balkoni umum.',
+        feat4Title: 'Lokasi Strategik Kundasang',
+        feat4Desc: 'Jalan Sinisian, ~1.3 km ke Bulatan Kubis & Kundasang War Memorial.',
+        roomsEyebrow: 'Kadar Tempahan Terus',
+        roomsTitle: 'Unit Penginapan & Suite Keluarga',
+        roomsSubtitle: 'Pilih antara Direct Saver Rate atau Instant Priority / Flexible (+15%) dalam aliran tempahan serta tambah-on BBQ, sarapan atau makan malam.',
+        saverBadgeTitle: 'Direct Saver Rate (Kadar Asas)',
+        saverBadgeDesc: 'Bayaran penuh 100% · Tidak boleh dipulangkan · 1x tukar tarikh percuma (notis 7 hari)',
+        flexBadgeTitle: 'Instant Priority / Flexible (+15%)',
+        flexBadgeDesc: 'Tukar tarikh atau pembatalan percuma sehingga 48 jam sebelum check-in',
+        selectRoomBtn: 'Pilih Unit Ini',
+        addonsTitle: 'Add-On Pilihan Tanah Tinggi (Boleh Dipilih Dalam Modal Tempahan)',
+        addonsSubtitle: 'Lengkapkan percutian anda dengan kemudahan tambahan yang diuruskan bersama pasukan kami.',
+        addonPill1: 'Set Peralatan BBQ (+RM 45)',
+        addonPill2: 'Sarapan Pagi / Breakfast (+RM 18 / pax)',
+        addonPill3: 'Katering Makan Malam / Dinner (+RM 35 / pax · Pilihan Vegetarian)',
+        galleryEyebrow: 'Paparan Visual',
+        galleryTitle: 'Galeri Tanah Tinggi & Kinabalu',
+        gallerySubtitle: 'Tapis mengikut kategori atau klik mana-mana foto untuk paparan Lightbox penuh.',
+        filterAll: 'Semua Foto',
+        filterBalcony: 'Kinabalu Balcony View',
+        filterRooms: 'Rooms & Suites',
+        filterExterior: 'Exterior & Facilities',
+        arrivalEyebrow: 'Maklumat Tetamu',
+        arrivalTitle: 'Waktu Check-In, Tip Jalan Bukit & Kemudahan',
+        checkinBadge: 'Waktu & Peraturan',
+        checkinHeading: 'Check-In: 3:00 PM · Check-Out: 11:00 AM',
+        rule1: 'Waktu check-in bermula 3:00 PM dan check-out jam 11:00 AM bagi kerja pembersihan unit.',
+        rule2: 'Kurangkan bunyi bising di balkoni/luar pada waktu malam demi menghormati sekitar.',
+        rule3: 'Bersihkan peralatan dapur berkongsi dan set BBQ selepas digunakan.',
+        hillBadge: 'Tip Laluan Bukit & Parking',
+        hillHeading: 'Laluan Mendaki Jalan Sinisian (~45°) & Parkir Condong',
+        hillBody1: 'Laluan naik ke Highland Homestay Kundasang di Jalan Sinisian agak curam (sekitar 45 darjah) dan ruang parkir agak condong.',
+        hillBody2: 'Kereta kompak boleh naik dengan berhati-hati menggunakan momentum stabil dan brek tangan apabila parkir—disyorkan tiba sebelum gelap.',
+        facBadge: 'Kemudahan Disediakan',
+        facHeading: 'Kemudahan Asas Tanah Tinggi',
+        fac1: 'WiFi percuma',
+        fac2: 'Pemanas air (water heater) di bilik air',
+        fac3: 'Pengering rambut (hairdryer) disediakan',
+        fac4: 'Dapur berkongsi untuk penyediaan makanan',
+        fac5: 'Ruang tamu & balkoni umum pemandangan gunung',
+        locEyebrow: 'Lokasi & Navigasi',
+        locTitle: 'Highland Homestay Kundasang (HL Highland Kundasang)',
+        locAddressLabel: 'Alamat:',
+        locDistanceNote: '~1.3 km dari Bulatan Kubis Kundasang / Kundasang War Memorial',
+        officialWaLabel: 'WhatsApp Rasmi:',
+        closeBtn: 'Tutup',
+        modalTag: 'HL Highland Kundasang · Demo Tempahan Terus',
+        step1Heading: 'Langkah 1 dari 2: Tarikh, Bilik, Kadar & Add-On',
+        lblCheckin: 'Check-In (3:00 PM)',
+        lblCheckout: 'Check-Out (11:00 AM)',
+        lblGuests: 'Bilangan Tetamu (Pax)',
+        lblRoom: 'Unit Penginapan',
+        lblRatePlan: 'Pilihan Kadar Harga',
+        rateSaverName: 'Direct Saver Rate',
+        rateSaverDesc: 'Bayaran penuh 100%, non-refundable, 1x tukar tarikh percuma (notis 7 hari).',
+        rateFlexName: 'Instant Priority / Flexible (+15%)',
+        rateFlexDesc: 'Tukar tarikh atau batal percuma sehingga 48 jam sebelum check-in.',
+        lblAddons: 'Add-On Pilihan',
+        addonBbqLabel: 'Set Peralatan BBQ (setiap penginapan)',
+        addonBreakfastLabel: 'Sarapan Pagi / Breakfast (RM 18 / pax)',
+        addonDinnerLabel: 'Katering Makan Malam / Dinner (RM 35 / pax)',
+        addonDinnerVeg: 'Sertakan pilihan menu Vegetarian',
+        lblName: 'Nama Penuh',
+        lblPhone: 'No. Telefon / WhatsApp Tetamu',
+        lblNotes: 'Catatan Ketibaan / Permintaan Khas',
+        summaryTitle: 'Ringkasan Harga Langsung',
+        sumRoomLabel: 'Kadar Bilik',
+        sumRatePlanLabel: 'Pelarasan Pelan',
+        sumAddonsLabel: 'Add-On Pilihan',
+        sumTotalLabel: 'Anggaran Jumlah Demo',
+        demoMiniNote: 'Pratonton demo sahaja: Tiada transaksi atau caj sebenar berlaku.',
+        nextStepBtn: 'Teruskan ke Langkah 2: DuitNow QR',
+        qrDemoBadge: 'PRATONTON DUITNOW QR DEMO',
+        qrHeading: 'Imbas QR DuitNow Demo atau Pindah ke Akaun Placeholder',
+        payAmountLabel: 'Jumlah Pratonton:',
+        uploadHeading: 'Muat Naik Tangkap Layar Resit (Demo)',
+        uploadDesc: 'Pilih gambar atau tangkap layar resit untuk dipaparkan pada Demo Booking E-Voucher anda.',
+        backStep1Btn: 'Kembali',
+        generateVoucherBtn: 'Jana Demo Booking E-Voucher',
+        voucherReadyBadge: 'Demo E-Voucher Berjaya Dijana!',
+        voucherReadySub: ' Muat turun sebagai imej PNG atau hantar terus ke Highland Homestay Kundasang melalui WhatsApp (+60 17-828 5522).',
+        editBookingBtn: 'Ubah Tempahan',
+        downloadPngBtn: 'Muat Turun E-Voucher (PNG)',
+        sendWhatsappBtn: 'Hantar ke WhatsApp (+60 17-828 5522)'
+      },
+      zh: {
+        demoBannerText: '仅作演示：由 @_HSTUDIO24 为 Highland Homestay Kundasang 制作的设计预览。此处不接受任何真实付款。',
+        navRooms: '房型与房价',
+        navGallery: '实景图集',
+        navArrival: '入住指南与须知',
+        navLocation: '地理位置',
+        bookNowBtn: '立即预订',
+        heroBadge: 'Jalan Sinisian, Pekan Kundasang · 距 Bulatan Kubis / 战争纪念公园约 1.3 公里',
+        heroTitle: '昆达山清凉高地 · 饱览无遮挡神山阳台景观',
+        heroSubtitle: '在 HL Highland Kundasang 呼吸清新山间空气、欣赏京那巴鲁山全景、使用共享厨房并在山风中享受烧烤夜晚。',
+        heroPrimaryCta: '选择日期并直接预订',
+        heroSecondaryCta: '浏览照片图库',
+        feat1Title: '神山观景阳台',
+        feat1Desc: '高地露台与阳台直面京那巴鲁山（神山）开阔视野。',
+        feat2Title: '共享厨房与烧烤',
+        feat2Desc: '可使用共享厨房准备餐点，或在山间凉爽夜色中烧烤。',
+        feat3Title: '贴心设施',
+        feat3Desc: '免费 WiFi、热水淋浴、吹风机及公共休息区/阳台。',
+        feat4Title: '昆达山便利地段',
+        feat4Desc: '位于 Jalan Sinisian，距离 Bulatan Kubis 与战争纪念公园约 1.3 公里。',
+        roomsEyebrow: '直接预订房价',
+        roomsTitle: '客房与家庭套房',
+        roomsSubtitle: '预订流程中可选择 Direct Saver Rate 或 Instant Priority / Flexible (+15%)，并可加购烧烤设备、早餐或晚餐外烩。',
+        saverBadgeTitle: 'Direct Saver Rate（超值直订价）',
+        saverBadgeDesc: '全额付款 100% · 不可退款 · 提前 7 天通知可免费改期 1 次',
+        flexBadgeTitle: 'Instant Priority / Flexible（弹性优先 +15%）',
+        flexBadgeDesc: '入住前 48 小时内可免费改期或取消',
+        selectRoomBtn: '选择此房型',
+        addonsTitle: '高地可选附加项目（可在预订弹窗中勾选）',
+        addonsSubtitle: '可根据行程需求提前预约当地附加服务。',
+        addonPill1: '烧烤设备套组 (+RM 45)',
+        addonPill2: 'Sarapan Pagi 早餐 (+RM 18 / 人)',
+        addonPill3: 'Katering Makan Malam 晚餐外烩 (+RM 35 / 人 · 含素食选项)',
+        galleryEyebrow: '精选图集',
+        galleryTitle: '高地与神山实景画廊',
+        gallerySubtitle: '按分类筛选照片，或点击任意图片进入灯箱放大浏览。',
+        filterAll: '全部照片',
+        filterBalcony: 'Kinabalu Balcony View',
+        filterRooms: 'Rooms & Suites',
+        filterExterior: 'Exterior & Facilities',
+        arrivalEyebrow: '住客须知',
+        arrivalTitle: '入住时间、山路提示与设施说明',
+        checkinBadge: '时间与守则',
+        checkinHeading: '入住：3:00 PM · 退房：11:00 AM',
+        rule1: '入住时间为下午 3:00，退房时间为上午 11:00，以便团队整理客房。',
+        rule2: '夜间请降低阳台及户外区域音量，共同维护宁静山居环境。',
+        rule3: '使用共享厨房餐具及烧烤设备后请及时清理归位。',
+        hillBadge: '山路与停车提示',
+        hillHeading: 'Jalan Sinisian 陡坡（约 45°）与斜坡停车位',
+        hillBody1: '前往 Highland Homestay Kundasang 的 Jalan Sinisian 上山路段较陡（约 45 度），停车位亦略带坡度。',
+        hillBody2: '小型车稳健控制动力即可谨慎驶上，停车时请拉紧手刹；强烈建议在天黑前抵达。',
+        facBadge: '包含设施',
+        facHeading: '高地住宿设施',
+        fac1: '免费 WiFi 网络',
+        fac2: '浴室热水器（Water Heater）',
+        fac3: '提供吹风机（Hairdryer）',
+        fac4: '共享厨房（适合简单烹饪与备餐）',
+        fac5: '公共休息区与神山观景阳台',
+        locEyebrow: '位置与导航',
+        locTitle: 'Highland Homestay Kundasang (HL Highland Kundasang)',
+        locAddressLabel: '地址：',
+        locDistanceNote: '距离 Bulatan Kubis Kundasang / Kundasang War Memorial 约 1.3 公里',
+        officialWaLabel: '官方 WhatsApp：',
+        closeBtn: '关闭',
+        modalTag: 'HL Highland Kundasang · 直接预订演示',
+        step1Heading: '第 1 步（共 2 步）：日期、房型、房价方案与附加项目',
+        lblCheckin: '入住日期 (3:00 PM)',
+        lblCheckout: '退房日期 (11:00 AM)',
+        lblGuests: '入住人数 (Pax)',
+        lblRoom: '选择房型',
+        lblRatePlan: '房价方案',
+        rateSaverName: 'Direct Saver Rate',
+        rateSaverDesc: '全额付款 100%、不可退款、提前 7 天通知可免费改期 1 次。',
+        rateFlexName: 'Instant Priority / Flexible (+15%)',
+        rateFlexDesc: '入住前 48 小时内可免费改期或取消。',
+        lblAddons: '可选附加项目',
+        addonBbqLabel: '烧烤设备套组（每次入住）',
+        addonBreakfastLabel: 'Sarapan Pagi 早餐（RM 18 / 人）',
+        addonDinnerLabel: 'Katering Makan Malam 晚餐外烩（RM 35 / 人）',
+        addonDinnerVeg: '包含素食（Vegetarian）餐点选项',
+        lblName: '住客全名',
+        lblPhone: '联系电话 / WhatsApp',
+        lblNotes: '抵达时间备注 / 特殊需求',
+        summaryTitle: '实时价格明细',
+        sumRoomLabel: '房费小计',
+        sumRatePlanLabel: '方案差价',
+        sumAddonsLabel: '附加项目',
+        sumTotalLabel: '预估演示总额',
+        demoMiniNote: '仅作演示预览：不会产生任何真实扣款或交易。',
+        nextStepBtn: '前往第 2 步：DuitNow QR',
+        qrDemoBadge: '演示 DUITNOW QR 预览',
+        qrHeading: '扫描演示 DuitNow QR 或转账至占位账号',
+        payAmountLabel: '预览金额：',
+        uploadHeading: '上传付款截图（演示）',
+        uploadDesc: '选择任意图片或付款截图，将在您的演示电子凭证（Demo E-Voucher）中预览。',
+        backStep1Btn: '返回',
+        generateVoucherBtn: '生成演示预订电子凭证 (E-Voucher)',
+        voucherReadyBadge: '演示电子凭证已生成！',
+        voucherReadySub: ' 可下载为 PNG 图片，或直接通过 WhatsApp (+60 17-828 5522) 发送给 Highland Homestay Kundasang。',
+        editBookingBtn: '修改预订',
+        downloadPngBtn: '下载电子凭证 (PNG)',
+        sendWhatsappBtn: '发送至 WhatsApp (+60 17-828 5522)'
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 4. APPLICATION STATE
+    // -----------------------------------------------------------------------
+    let currentLang = 'en';
+    let currentGalleryFilter = 'all';
+    let visibleGalleryItems = [...GALLERY_ITEMS];
+    let lightboxIndex = 0;
+    let uploadedReceiptDataUrl = '';
+    let uploadedReceiptName = '';
+    let lastBookingSnapshot = null;
+
+    // -----------------------------------------------------------------------
+    // 5. LANGUAGE SWITCHING (EN / BM / 中文)
+    // -----------------------------------------------------------------------
+    function setLanguage(lang) {
+      if (!TRANSLATIONS[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : (lang === 'bm' ? 'ms' : 'en');
+
+      // Update active language button styles
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.dataset.lang === lang;
+        btn.classList.toggle('bg-pine-900', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-pine-800', !active);
+        btn.classList.toggle('hover:bg-white', !active);
+      });
+
+      // Translate static [data-i18n] elements
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (TRANSLATIONS[lang][key] !== undefined) {
+          el.textContent = TRANSLATIONS[lang][key];
+        }
+      });
+
+      // Re-render dynamic sections
+      renderRooms();
+      populateRoomSelect();
+      renderGallery();
+      recalcBooking();
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. RENDER ROOMS & POPULATE BOOKING SELECT
+    // -----------------------------------------------------------------------
+    function renderRooms() {
+      const grid = document.getElementById('rooms-grid');
+      if (!grid) return;
+
+      grid.innerHTML = ROOMS.map(room => {
+        const info = room.i18n[currentLang] || room.i18n.en;
+        const btnText = (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang].selectRoomBtn) || 'Select This Room';
+        return `
+          <article class="rounded-3xl bg-white border border-mist-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="aspect-[16/10] w-full overflow-hidden bg-pine-900">
+                <img src="${room.img}"
+                     onerror="this.onerror=null; this.src='${room.fallback}';"
+                     alt="${info.name}"
+                     class="w-full h-full object-cover hover:scale-[1.02] transition duration-300" />
+              </div>
+              <div class="p-5 sm:p-6">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-timber-600">Max ${room.maxPax} Pax</span>
+                  <span class="font-display font-extrabold text-lg sm:text-xl text-pine-950">${info.rateLabel}</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-pine-950 mt-1.5">${info.name}</h3>
+                <p class="text-sm text-pine-800 mt-2 leading-relaxed">${info.desc}</p>
+              </div>
+            </div>
+            <div class="px-5 sm:px-6 pb-5 sm:pb-6">
+              <button type="button" onclick="openBookingModal('${room.id}')"
+                      class="w-full py-2.5 px-4 rounded-2xl bg-pine-900 hover:bg-pine-800 text-white font-semibold text-sm transition cursor-pointer">
+                ${btnText}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function populateRoomSelect() {
+      const select = document.getElementById('room-select');
+      if (!select) return;
+      const previousVal = select.value || ROOMS[0].id;
+      select.innerHTML = ROOMS.map(room => {
+        const info = room.i18n[currentLang] || room.i18n.en;
+        return `<option value="${room.id}">${info.name} — ${info.rateLabel}</option>`;
+      }).join('');
+      select.value = previousVal;
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. INTERACTIVE GALLERY & LIGHTBOX
+    // -----------------------------------------------------------------------
+    function setGalleryFilter(filter) {
+      currentGalleryFilter = filter;
+      document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+        const isSelected = btn.dataset.filter === filter;
+        btn.classList.toggle('bg-pine-900', isSelected);
+        btn.classList.toggle('text-white', isSelected);
+        btn.classList.toggle('shadow-xs', isSelected);
+        btn.classList.toggle('bg-white', !isSelected);
+        btn.classList.toggle('text-pine-800', !isSelected);
+        btn.classList.toggle('border', !isSelected);
+        btn.classList.toggle('border-mist-200', !isSelected);
+      });
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      if (!grid) return;
+
+      visibleGalleryItems = currentGalleryFilter === 'all'
+        ? [...GALLERY_ITEMS]
+        : GALLERY_ITEMS.filter(item => item.category === currentGalleryFilter);
+
+      grid.innerHTML = visibleGalleryItems.map((item, idx) => {
+        const localized = item.i18n[currentLang] || item.i18n.en;
+        return `
+          <button type="button" onclick="openLightbox(${idx})"
+                  class="group text-left rounded-3xl overflow-hidden bg-white border border-mist-200 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-pine-950">
+              <img src="${item.img}"
+                   onerror="this.onerror=null; this.src='${item.fallback}';"
+                   alt="${localized.cap}"
+                   class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-timber-600">${localized.cat}</span>
+              <p class="text-xs sm:text-sm text-pine-900 mt-1 leading-snug">${localized.cap}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openLightbox(index) {
+      if (!visibleGalleryItems.length) return;
+      lightboxIndex = (index + visibleGalleryItems.length) % visibleGalleryItems.length;
+      const item = visibleGalleryItems[lightboxIndex];
+      const localized = item.i18n[currentLang] || item.i18n.en;
+
+      const modal = document.getElementById('lightbox-modal');
+      const imgEl = document.getElementById('lightbox-img');
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = item.fallback;
+      };
+      imgEl.src = item.img;
+      imgEl.alt = localized.cap;
+
+      document.getElementById('lightbox-category').textContent = localized.cat;
+      document.getElementById('lightbox-caption').textContent = localized.cap;
+      document.getElementById('lightbox-counter').textContent = `${lightboxIndex + 1} / ${visibleGalleryItems.length}`;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function stepLightbox(delta) {
+      openLightbox(lightboxIndex + delta);
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. TWO-STEP BOOKING MODAL & PRICE CALCULATOR
+    // -----------------------------------------------------------------------
+    function initDefaultDates() {
+      const checkInInput = document.getElementById('checkin-date');
+      const checkOutInput = document.getElementById('checkout-date');
+      if (!checkInInput || !checkOutInput) return;
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const dayAfter = new Date();
+      dayAfter.setDate(dayAfter.getDate() + 2);
+
+      const fmt = d => d.toISOString().split('T')[0];
+      if (!checkInInput.value) checkInInput.value = fmt(tomorrow);
+      if (!checkOutInput.value) checkOutInput.value = fmt(dayAfter);
+    }
+
+    function openBookingModal(preselectedRoomId) {
+      initDefaultDates();
+      populateRoomSelect();
+      if (preselectedRoomId) {
+        document.getElementById('room-select').value = preselectedRoomId;
+      }
+
+      clearModalNotice();
+      showBookingStep(1);
+      recalcBooking();
+
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function showBookingStep(stepNum) {
+      const s1 = document.getElementById('booking-step-1');
+      const s2 = document.getElementById('booking-step-2');
+      const s3 = document.getElementById('booking-voucher-view');
+      const titleEl = document.getElementById('modal-step-title');
+
+      s1.classList.toggle('hidden', stepNum !== 1);
+      s2.classList.toggle('hidden', stepNum !== 2);
+      s3.classList.toggle('hidden', stepNum !== 3);
+
+      if (stepNum === 1) {
+        titleEl.textContent = TRANSLATIONS[currentLang].step1Heading;
+      } else if (stepNum === 2) {
+        titleEl.textContent = 'Step 2 of 2: DuitNow QR & Receipt Upload (Demo)';
+      } else {
+        titleEl.textContent = 'Demo Booking E-Voucher';
+      }
+    }
+
+    function showModalNotice(msg, isError = true) {
+      const el = document.getElementById('modal-notice');
+      el.textContent = msg;
+      el.className = `mx-5 sm:mx-7 mt-4 px-4 py-3 rounded-2xl text-xs sm:text-sm font-medium border ${
+        isError
+          ? 'bg-red-50 border-red-200 text-red-900'
+          : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+      }`;
+      el.classList.remove('hidden');
+    }
+
+    function clearModalNotice() {
+      const el = document.getElementById('modal-notice');
+      el.classList.add('hidden');
+      el.textContent = '';
+    }
+
+    function computeBookingBreakdown() {
+      const roomId = document.getElementById('room-select').value;
+      const room = ROOMS.find(r => r.id === roomId) || ROOMS[0];
+
+      const checkInVal = document.getElementById('checkin-date').value;
+      const checkOutVal = document.getElementById('checkout-date').value;
+      let nights = 1;
+      if (checkInVal && checkOutVal) {
+        const d1 = new Date(checkInVal + 'T00:00:00');
+        const d2 = new Date(checkOutVal + 'T00:00:00');
+        const diffDays = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+        nights = diffDays > 0 ? diffDays : 1;
+      }
+
+      const ratePlanEl = document.querySelector('input[name="ratePlan"]:checked');
+      const ratePlan = ratePlanEl ? ratePlanEl.value : 'saver';
+
+      const baseRoomTotal = room.basePrice * nights;
+      const planAdjustment = ratePlan === 'flexible' ? Math.round(baseRoomTotal * 0.15) : 0;
+
+      // Optional Add-Ons
+      const bbqChecked = document.getElementById('addon-bbq').checked;
+      const breakfastChecked = document.getElementById('addon-breakfast').checked;
+      const breakfastQty = Math.max(1, parseInt(document.getElementById('addon-breakfast-qty').value || '1', 10));
+      const dinnerChecked = document.getElementById('addon-dinner').checked;
+      const dinnerQty = Math.max(1, parseInt(document.getElementById('addon-dinner-qty').value || '1', 10));
+      const dinnerVeg = document.getElementById('addon-dinner-veg').checked;
+
+      const bbqCost = bbqChecked ? 45 : 0;
+      const breakfastCost = breakfastChecked ? breakfastQty * 18 : 0;
+      const dinnerCost = dinnerChecked ? dinnerQty * 35 : 0;
+      const addonsTotal = bbqCost + breakfastCost + dinnerCost;
+
+      const grandTotal = baseRoomTotal + planAdjustment + addonsTotal;
+
+      return {
+        room,
+        roomName: (room.i18n[currentLang] || room.i18n.en).name,
+        checkIn: checkInVal,
+        checkOut: checkOutVal,
+        nights,
+        guests: parseInt(document.getElementById('guest-count').value || '2', 10),
+        ratePlan,
+        baseRoomTotal,
+        planAdjustment,
+        addonsTotal,
+        grandTotal,
+        bbqChecked,
+        breakfastChecked,
+        breakfastQty,
+        dinnerChecked,
+        dinnerQty,
+        dinnerVeg,
+        guestName: document.getElementById('guest-name').value.trim(),
+        guestPhone: document.getElementById('guest-phone').value.trim(),
+        guestNotes: document.getElementById('guest-notes').value.trim()
+      };
+    }
+
+    function recalcBooking() {
+      const b = computeBookingBreakdown();
+      document.getElementById('summary-nights-badge').textContent = `${b.nights} ${b.nights === 1 ? 'Night' : 'Nights'}`;
+      document.getElementById('sum-room-cost').textContent = `RM ${b.baseRoomTotal}`;
+      document.getElementById('sum-plan-cost').textContent =
+        b.ratePlan === 'flexible' ? `+RM ${b.planAdjustment} (+15%)` : 'RM 0 (Saver)';
+      document.getElementById('sum-addons-cost').textContent = `RM ${b.addonsTotal}`;
+      document.getElementById('sum-total-cost').textContent = `RM ${b.grandTotal}`;
+      document.getElementById('step2-amount').textContent = `RM ${b.grandTotal}`;
+    }
+
+    function goToStep2(event) {
+      event.preventDefault();
+      clearModalNotice();
+
+      const b = computeBookingBreakdown();
+      if (!b.checkIn || !b.checkOut) {
+        showModalNotice('Please select both check-in and check-out dates.');
+        return;
+      }
+      const d1 = new Date(b.checkIn + 'T00:00:00');
+      const d2 = new Date(b.checkOut + 'T00:00:00');
+      if (d2 <= d1) {
+        showModalNotice('Check-out date must be after check-in date.');
+        return;
+      }
+      if (!b.guestName || !b.guestPhone) {
+        showModalNotice('Please enter your name and phone/WhatsApp number.');
+        return;
+      }
+
+      lastBookingSnapshot = b;
+      recalcBooking();
+      showBookingStep(2);
+    }
+
+    function backToStep1() {
+      clearModalNotice();
+      showBookingStep(1);
+    }
+
+    function handleReceiptUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      const box = document.getElementById('receipt-preview-box');
+      const img = document.getElementById('receipt-preview-img');
+      const label = document.getElementById('receipt-file-name');
+
+      if (!file) {
+        uploadedReceiptDataUrl = '';
+        uploadedReceiptName = '';
+        box.classList.add('hidden');
+        return;
+      }
+
+      uploadedReceiptName = file.name;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadedReceiptDataUrl = e.target.result || '';
+        img.src = uploadedReceiptDataUrl;
+        label.textContent = `Attached (Demo): ${uploadedReceiptName}`;
+        box.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. GENERATE DEMO E-VOUCHER, EXPORT PNG VIA CANVAS & WHATSAPP SHARE
+    // -----------------------------------------------------------------------
+    function generateDemoVoucher() {
+      const b = lastBookingSnapshot || computeBookingBreakdown();
+      const refCode = 'HLK-DEMO-' + Math.floor(1000 + Math.random() * 9000);
+
+      const addonParts = [];
+      if (b.bbqChecked) addonParts.push('BBQ Equipment Set (RM 45)');
+      if (b.breakfastChecked) addonParts.push(`Breakfast x${b.breakfastQty} (RM ${b.breakfastQty * 18})`);
+      if (b.dinnerChecked) {
+        addonParts.push(`Dinner x${b.dinnerQty}${b.dinnerVeg ? ' [Vegetarian]' : ''} (RM ${b.dinnerQty * 35})`);
+      }
+      const addonsText = addonParts.length ? addonParts.join(', ') : 'None';
+      const ratePlanText = b.ratePlan === 'flexible'
+        ? 'Instant Priority / Flexible (+15%)'
+        : 'Direct Saver Rate';
+
+      document.getElementById('voucher-ref').textContent = refCode;
+
+      const rows = [
+        ['Guest Name', b.guestName || 'Demo Guest'],
+        ['Phone / WhatsApp', b.guestPhone || '-'],
+        ['Check-In / Check-Out', `${b.checkIn} (3:00 PM) → ${b.checkOut} (11:00 AM)`],
+        ['Duration & Guests', `${b.nights} Night(s) · ${b.guests} Pax`],
+        ['Room Unit', b.roomName],
+        ['Rate Plan', ratePlanText],
+        ['Optional Add-Ons', addonsText],
+        ['Payment Method (Demo)', 'DuitNow QR · Maybank · 0000 0000 0000 · Demo Only'],
+        ['Receipt Screenshot', uploadedReceiptName || 'Not attached (Demo preview)'],
+        ['Estimated Demo Total', `RM ${b.grandTotal}`]
+      ];
+
+      document.getElementById('voucher-details-grid').innerHTML = rows.map(([k, v]) => `
+        <div class="p-3 rounded-2xl bg-pine-900/90 border border-pine-800">
+          <div class="text-[11px] text-mist-100/70">${k}</div>
+          <div class="font-semibold text-white mt-0.5 break-words">${v}</div>
+        </div>
+      `).join('');
+
+      // Build pre-filled WhatsApp message to official number +60 17-828 5522 (60178285522)
+      const waLines = [
+        'Hello Highland Homestay Kundasang (HL Highland Kundasang), here is my DEMO booking enquiry:',
+        `Ref: ${refCode}`,
+        `Guest: ${b.guestName} (${b.guestPhone})`,
+        `Dates: ${b.checkIn} to ${b.checkOut} (${b.nights}N, ${b.guests} Pax)`,
+        `Room: ${b.roomName}`,
+        `Rate Plan: ${ratePlanText}`,
+        `Add-Ons: ${addonsText}`,
+        `Estimated Total: RM ${b.grandTotal}`,
+        `Receipt Attached: ${uploadedReceiptName ? uploadedReceiptName : 'Demo preview'}`,
+        b.guestNotes ? `Notes: ${b.guestNotes}` : '',
+        '(DEMO ONLY — Sample design preview by @_HSTUDIO24)'
+      ].filter(Boolean);
+
+      const waUrl = `https://wa.me/60178285522?text=${encodeURIComponent(waLines.join('\n'))}`;
+      document.getElementById('voucher-whatsapp-btn').href = waUrl;
+
+      // Render E-Voucher onto HTML5 Canvas for PNG download
+      renderVoucherToCanvas({
+        refCode,
+        b,
+        ratePlanText,
+        addonsText
+      });
+
+      showBookingStep(3);
+    }
+
+    function renderVoucherToCanvas({ refCode, b, ratePlanText, addonsText }) {
+      const canvas = document.getElementById('voucher-canvas');
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#0b1914';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Top Demo Banner Strip
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(0, 0, canvas.width, 44);
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = 'bold 14px Inter, sans-serif';
+      ctx.fillText('DEMO ONLY: Sample design preview crafted for Highland Homestay Kundasang by @_HSTUDIO24', 28, 27);
+
+      // Header Title
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 26px Inter, sans-serif';
+      ctx.fillText('Highland Homestay Kundasang (HL Highland Kundasang)', 36, 92);
+
+      ctx.fillStyle = '#c47d43';
+      ctx.font = 'bold 16px monospace';
+      ctx.fillText(`REF: ${refCode}`, canvas.width - 230, 92);
+
+      ctx.fillStyle = '#dce4e0';
+      ctx.font = '15px Inter, sans-serif';
+      ctx.fillText('Jalan Sinisian, Pekan Kundasang, 89300 Kundasang, Sabah · WhatsApp: +60 17-828 5522', 36, 122);
+
+      // Divider
+      ctx.strokeStyle = '#1b3b30';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(36, 144);
+      ctx.lineTo(canvas.width - 36, 144);
+      ctx.stroke();
+
+      // Details list
+      const lines = [
+        `Guest Name: ${b.guestName} (${b.guestPhone})`,
+        `Check-In / Check-Out: ${b.checkIn} (3:00 PM) → ${b.checkOut} (11:00 AM) — ${b.nights} Night(s), ${b.guests} Pax`,
+        `Room Unit: ${b.roomName}`,
+        `Rate Plan: ${ratePlanText}`,
+        `Optional Add-Ons: ${addonsText}`,
+        `Payment (Demo): DuitNow QR · Maybank · 0000 0000 0000 · Demo Only`,
+        `Estimated Demo Total: RM ${b.grandTotal}`,
+        `Check-In Tip: Steep ~45° hill & sloped parking on Jalan Sinisian — arrive before dark recommended.`
+      ];
+
+      ctx.fillStyle = '#f3f8f6';
+      ctx.font = '17px Inter, sans-serif';
+      let y = 186;
+      lines.forEach(line => {
+        ctx.fillText(line, 36, y);
+        y += 42;
+      });
+
+      // Footer
+      ctx.fillStyle = '#9ca3af';
+      ctx.font = '13px Inter, sans-serif';
+      ctx.fillText('Generated by Highland Homestay Kundasang Direct Booking Demo · No real payments accepted.', 36, canvas.height - 26);
+    }
+
+    function downloadVoucherPNG() {
+      const canvas = document.getElementById('voucher-canvas');
+      if (!canvas) return;
+      try {
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        const ref = document.getElementById('voucher-ref').textContent || 'HLK-DEMO';
+        link.download = `${ref}-Highland-Homestay-Kundasang.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showModalNotice('Demo E-Voucher PNG downloaded.', false);
+      } catch (err) {
+        showModalNotice('Unable to export PNG in this browser context. You can screenshot the voucher or send via WhatsApp.');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. EVENT LISTENERS & INITIALIZATION
+    // -----------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      // Language switcher buttons
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+      });
+
+      // Gallery filter buttons
+      document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => setGalleryFilter(btn.dataset.filter));
+      });
+
+      // Keyboard Escape & Arrow navigation for Lightbox
+      document.addEventListener('keydown', e => {
+        const lightboxOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeBookingModal();
+        } else if (lightboxOpen && e.key === 'ArrowRight') {
+          stepLightbox(1);
+        } else if (lightboxOpen && e.key === 'ArrowLeft') {
+          stepLightbox(-1);
+        }
+      });
+
+      // Close modals when clicking backdrop outside card
+      document.getElementById('lightbox-modal').addEventListener('click', e => {
+        if (e.target.id === 'lightbox-modal') closeLightbox();
+      });
+      document.getElementById('booking-modal').addEventListener('click', e => {
+        if (e.target.id === 'booking-modal') closeBookingModal();
+      });
+
+      initDefaultDates();
+      setLanguage('en');
+    });
+  </script>
+</body>
+</html>
